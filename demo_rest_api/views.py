@@ -73,15 +73,27 @@ class DemoRestApiItem(APIView):
             return Response({'error': 'Elemento no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
 
         data = request.data
-        if 'name' not in data or 'email' not in data:
-            return Response({'error': 'Para un PUT se requieren todos los campos (name y email).'}, status=status.HTTP_400_BAD_REQUEST)
+        if 'id' not in data or 'name' not in data or 'email' not in data:
+            return Response(
+                {'error': 'Para un PUT se requieren todos los campos: id, name y email.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
-        # Reemplazamos todos los datos (manteniendo solo el ID original)
+        if str(data['id']) != str(id):
+            return Response(
+                {'error': 'El id enviado en el cuerpo debe coincidir con el id de la ruta.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        item['id'] = str(id)
         item['name'] = data['name']
         item['email'] = data['email']
         item['is_active'] = data.get('is_active', True)
 
-        return Response({'message': 'Elemento actualizado completamente (PUT).', 'data': item}, status=status.HTTP_200_OK)
+        return Response(
+            {'message': 'Elemento actualizado completamente (PUT).', 'data': item},
+            status=status.HTTP_200_OK
+        )
 
     # ==========================================
     # 2. MÉTODO PATCH (Actualización parcial)
