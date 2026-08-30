@@ -118,7 +118,7 @@ class DemoRestApiItem(APIView):
     # 3. MÉTODO DELETE (Eliminación Lógica)
     # ==========================================
     def delete(self, request, id):
-        item = self._find_item(id)
+        item = self._find_item(id) 
         if not item:
             return Response({'error': 'Elemento no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
 
